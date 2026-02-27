@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MARKD Model Viewer</title>
+
+<style>
+
+/* FADED TATTOO BACKGROUND */
+
+body{
+
+margin:0;
+
+background-image:url("Stickerbook tattoo backdrop (bottom poster).png");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+}
+
+/* Fade overlay */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:white;
+
+opacity:0.82;
+
+z-index:-1;
+
+}
+
+
+/* MODEL VIEWER */
+
+model-viewer{
+
+width:100%;
+height:80vh;
+
+background:transparent;
+
+}
+
+
+
+/* MARKD LOGO */
+
+.logo{
+
+position:absolute;
+
+top:15px;
+right:20px;
+
+z-index:10;
+
+}
+
+.logo img{
+
+width:320px;
+
+}
+
+
+
+/* HOTSPOTS */
+
+.Hotspot{
+
+width:14px;
+height:14px;
+
+border-radius:50%;
+
+border:none;
+
+background:white;
+
+box-shadow:0px 2px 8px rgba(0,0,0,0.3);
+
+cursor:pointer;
+
+position:relative;
+
+}
+
+
+.HotspotAnnotation{
+
+position:absolute;
+
+left:20px;
+top:50%;
+
+transform:translateY(-50%);
+
+background:white;
+
+padding:6px 10px;
+
+border-radius:6px;
+
+box-shadow:0px 2px 10px rgba(0,0,0,0.25);
+
+font-family:Arial;
+font-size:14px;
+
+white-space:nowrap;
+
+visibility:hidden;
+
+}
+
+
+
+/* PANELS */
+
+.panel{
+
+position:absolute;
+bottom:10px;
+
+background:white;
+
+padding:10px;
+
+border-radius:8px;
+
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+
+font-family:Arial;
+
+}
+
+.leftPanel{
+
+left:20px;
+
+}
+
+.rightPanel{
+
+right:20px;
+
+}
+
+
+/* BUTTONS */
+
+button{
+
+margin:3px;
+padding:5px 10px;
+cursor:pointer;
+
+}
+
+
+
+/* VARIANT CIRCLES */
+
+.variantCircle{
+
+width:22px;
+height:22px;
+
+border-radius:50%;
+
+cursor:pointer;
+
+display:inline-block;
+
+margin:5px;
+
+border:2px solid #444;
+
+}
+
+.black{
+
+background:black;
+
+}
+
+.red{
+
+background:red;
+
+}
+
+.white{
+
+background:white;
+
+border:2px solid #999;
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- MARKD LOGO -->
+
+<div class="logo">
+
+<img src="markD-removebg-preview.png">
+
+</div>
+
+
+
+<model-viewer
+
+id="gear"
+
+src="FINAL%20ASS%202%20FULL%20FILE.glb"
+
+ar
+
+ar-modes="scene-viewer webxr quick-look"
+
+camera-controls
+
+tone-mapping="neutral"
+
+poster="poster.png"
+
+shadow-intensity="1"
+
+auto-rotate
+
+camera-orbit="390.6deg 74.98deg 0.6615m"
+
+field-of-view="30deg"
+
+>
+
+
+
+<!-- HOTSPOTS -->
+
+<button class="Hotspot"
+slot="hotspot-1"
+data-position="1.078701176726373m 0.04884148025512671m 0.9143431007924752m"
+data-normal="0m 1m 0m"
+onmouseover="showHotspot('hotspot1')"
+onmouseout="hideHotspot('hotspot1')">
+
+<div class="HotspotAnnotation" id="hotspot1">
+MarkD Printer
+</div>
+
+</button>
+
+
+
+<button class="Hotspot"
+slot="hotspot-2"
+data-position="0.9050618668718435m 0.023625608511211142m 0.920450242432951m"
+data-normal="-0.9991698667940065m 0.03743849643153012m 0.016060394633813955m"
+onmouseover="showHotspot('hotspot2')"
+onmouseout="hideHotspot('hotspot2')">
+
+<div class="HotspotAnnotation" id="hotspot2">
+Sponge
+</div>
+
+</button>
+
+
+
+<button class="Hotspot"
+slot="hotspot-3"
+data-position="0.9068875248931515m 0.017313334140821528m 1.0480941737499099m"
+data-normal="-0.9991667365593905m 0.03746287386338084m 0.016197704626097487m"
+onmouseover="showHotspot('hotspot3')"
+onmouseout="hideHotspot('hotspot3')">
+
+<div class="HotspotAnnotation" id="hotspot3">
+MarkD Brush
+</div>
+
+</button>
+
+
+
+<button class="Hotspot"
+slot="hotspot-4"
+data-position="1.1518957649861898m 0.02692763566114211m 0.9274194423707494m"
+data-normal="1m 0m 0m"
+onmouseover="showHotspot('hotspot4')"
+onmouseout="hideHotspot('hotspot4')">
+
+<div class="HotspotAnnotation" id="hotspot4">
+MarkD Scanner
+</div>
+
+</button>
+
+
+
+<div class="progress-bar hide" slot="progress-bar">
+<div class="update-bar"></div>
+</div>
+
+
+
+<button slot="ar-button" id="ar-button">
+View in your space
+</button>
+
+
+
+<div id="ar-prompt">
+<img src="ar_hand_prompt.png">
+</div>
+
+
+
+</model-viewer>
+
+
+
+<!-- LEFT PANEL -->
+
+<div class="panel leftPanel">
+
+<b>Models</b>
+
+<br>
+
+<button onclick="loadMain()">Main</button>
+<button onclick="loadVariants()">Variants</button>
+<button onclick="loadAnimation()">Animation</button>
+
+<br><br>
+
+<b>Variants</b>
+
+<br>
+
+<div class="variantCircle black" onclick="VBtn01()"></div>
+<div class="variantCircle red" onclick="VBtn02()"></div>
+<div class="variantCircle white" onclick="VBtn03()"></div>
+
+<br><br>
+
+<button onclick="playModel()">
+Play Animation
+</button>
+
+</div>
+
+
+
+<!-- RIGHT PANEL -->
+
+<div class="panel rightPanel">
+
+<b>Views</b>
+
+<br>
+
+<button onclick="setOrbit('-108.1deg 75.01deg 0.6615m')">Front</button>
+<button onclick="setOrbit('217.8deg 24.03deg 0.6615m')">Top</button>
+<button onclick="setOrbit('-15.02deg 66.29deg 0.6615m')">Left</button>
+
+</div>
+
+
+
+<script>
+
+
+function showHotspot(id){
+document.getElementById(id).style.visibility="visible";
+}
+
+function hideHotspot(id){
+document.getElementById(id).style.visibility="hidden";
+}
+
+
+function setOrbit(orbit){
+document.getElementById('gear').cameraOrbit = orbit;
+}
+
+
+function VBtn01(){
+document.getElementById('gear').variantName="v1";
+}
+
+function VBtn02(){
+document.getElementById('gear').variantName="v2";
+}
+
+function VBtn03(){
+document.getElementById('gear').variantName="v3";
+}
+
+
+function playModel(){
+document.getElementById('gear').play({
+repetitions:0,
+pingpong:true
+});
+}
+
+
+function loadMain(){
+gear.src="FINAL%20ASS%202%20FULL%20FILE.glb";
+}
+
+function loadVariants(){
+gear.src="FINAL%20ASS%202%20FULL%20FILE%20Variant.glb";
+}
+
+function loadAnimation(){
+gear.src="FINAL%20ASS%202%20FULL%20FILE%20Animations.glb";
+}
+
+
+</script>
+
+
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+</script>
+
+
+
+</body>
+</html>
